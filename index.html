@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адаптивна сітка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="menu">
+      <ul>
+        <li><a href="#">Головна</a></li>
+        <li><a href="#">Про нас</a>
+          <ul class="submenu">
+            <li><a href="#">Команда</a></li>
+            <li><a href="#">Місія</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Послуги</a></li>
+        <li><a href="#">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside class="left">
+      <div class="slider">
+        <img src="images/slide1.jpg" alt="slide1">
+        <img src="images/slide2.jpg" alt="slide2">
+        <img src="images/slide3.jpg" alt="slide3">
+        <img src="images/slide4.jpg" alt="slide4">
+      </div>
+    </aside>
+
+    <main class="main">
+      <h2>Акордеон</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-header">Пункт 1</button>
+          <div class="accordion-content">Контент для пункту 1</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Пункт 2</button>
+          <div class="accordion-content">Контент для пункту 2</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Пункт 3</button>
+          <div class="accordion-content">Контент для пункту 3</div>
+        </div>
+      </div>
+
+      <h2>Форма</h2>
+      <form>
+        <label>Ім’я:</label>
+        <input type="text" required>
+        <label>Email:</label>
+        <input type="email" required>
+        <label>Телефон:</label>
+        <input type="tel">
+        <label>Повідомлення:</label>
+        <textarea></textarea>
+        <label>Країна:</label>
+        <select>
+          <option>Україна</option>
+          <option>Польща</option>
+          <option>Інше</option>
+        </select>
+        <button type="submit">Надіслати</button>
+      </form>
+    </main>
+
+    <aside class="right">
+      <h3>Новини</h3>
+      <p>Актуальні оновлення сайту...</p>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Адаптивна сітка. Усі права захищено.</p>
+  </footer>
+
+  <script>
+    // Акордеон
+    document.querySelectorAll('.accordion-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const content = btn.nextElementSibling;
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    // Слайдер (проста автопрокрутка)
+    let index = 0;
+    const slides = document.querySelectorAll('.slider img');
+    setInterval(() => {
+      slides.forEach(img => img.style.display = 'none');
+      slides[index].style.display = 'block';
+      index = (index + 1) % slides.length;
+    }, 2000);
+  </script>
+</body>
+</html>
